@@ -1,0 +1,18 @@
+# Render.com Deployment Configuration
+# This file configures automatic deployment on Render
+
+services:
+  # Backend Server (Web Service)
+  - type: web
+    name: realtime-code-collab-server
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+    healthCheckPath: /network-stats
